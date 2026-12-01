@@ -74,6 +74,43 @@ file(GLOB RPLIDAR_SDK_SRC CONFIGURE_DEPENDS
     3rdparty/rplidar_sdk/sdk/src/hal/thread.cpp
 )
 
+# YDLidar SDK config header and sources
+set(YDLIDAR_SDK_VERSION "1.2.20")
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/YDLidar-SDK/ydlidar_config.h.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/ydlidar_sdk_gen/ydlidar_config.h"
+)
+
+file(GLOB YDLIDAR_SDK_SRC CONFIGURE_DEPENDS
+    3rdparty/YDLidar-SDK/core/base/*.cpp
+    3rdparty/YDLidar-SDK/core/common/*.cpp
+    3rdparty/YDLidar-SDK/core/json/*.c
+    3rdparty/YDLidar-SDK/core/network/*.cpp
+    3rdparty/YDLidar-SDK/core/serial/*.cpp
+    3rdparty/YDLidar-SDK/core/serial/impl/unix/*.cpp
+    3rdparty/YDLidar-SDK/core/serial/impl/unix/*.c
+    3rdparty/YDLidar-SDK/src/*.cpp
+    3rdparty/YDLidar-SDK/src/filters/*.cpp
+)
+
+add_library(YdlidarSdkLib STATIC ${YDLIDAR_SDK_SRC})
+target_include_directories(YdlidarSdkLib
+    PUBLIC
+        3rdparty/YDLidar-SDK
+        3rdparty/YDLidar-SDK/src
+        3rdparty/YDLidar-SDK/core
+        ${CMAKE_CURRENT_BINARY_DIR}/ydlidar_sdk_gen
+    PRIVATE
+        3rdparty/YDLidar-SDK/core/base
+        3rdparty/YDLidar-SDK/core/common
+        3rdparty/YDLidar-SDK/core/json
+        3rdparty/YDLidar-SDK/core/math
+        3rdparty/YDLidar-SDK/core/network
+        3rdparty/YDLidar-SDK/core/serial
+        3rdparty/YDLidar-SDK/core/serial/impl/unix
+)
+target_link_libraries(YdlidarSdkLib PUBLIC pthread rt)
+
 # My Libraries
 set (LIDAR_TYPES_FILES
     src/lidar_types/lidar_data.cpp
@@ -86,12 +123,13 @@ target_link_libraries(LidarTypesLib nlohmann_json::nlohmann_json)
 
 set (LIDAR_DEVICE_FILES
     src/lidar_device/rplidar_wrapper.cpp
+    src/lidar_device/ydlidar_wrapper.cpp
     src/lidar_device/lidar_device_manager.cpp
 )
 
 add_library(LidarDeviceLib ${LIDAR_DEVICE_FILES} ${RPLIDAR_SDK_SRC})
 target_include_directories(LidarDeviceLib PUBLIC include/lidar_device 3rdparty/rplidar_sdk/sdk/include)
-target_link_libraries(LidarDeviceLib nlohmann_json::nlohmann_json LidarTypesLib zenohcxx::zenohc)
+target_link_libraries(LidarDeviceLib nlohmann_json::nlohmann_json LidarTypesLib YdlidarSdkLib zenohcxx::zenohc)
 
 set (COLLISION_AVOIDANCE_FILES
     src/collision_avoidance/collision_avoidance.cpp

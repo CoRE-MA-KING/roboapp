@@ -67,24 +67,13 @@ bool RplidarWrapper::get(LiDARDataWrapper &data) {
     return false;
   }
   lidar->ascendScanData(nodes, count);
-  int valid_points = 0;
   for (int pos = 0; pos < (int)count; ++pos) {
     if (nodes[pos].quality >> SL_LIDAR_RESP_MEASUREMENT_QUALITY_SHIFT != 47) {
       continue;
     }
     float degree = (nodes[pos].angle_z_q14 * 90.f) / 16384.f;
-
-    if (((min_degree <= max_degree) &&
-         (min_degree <= degree && degree < max_degree)) ||
-        (min_degree > max_degree &&
-         ((min_degree <= degree) || (degree < max_degree)))) {
-      float dist = std::min(max_distance, nodes[pos].dist_mm_q2 / 4.0f);
-
-      data.insert(std::fmod(degree + rotation, 360.0f), dist);
-      valid_points++;
-    }
+    insertPoint(data, degree, nodes[pos].dist_mm_q2 / 4.0f);
   }
-  // printf("Raw: %zu, Valid: %d\n", count, valid_points);
 
   return true;
 }
