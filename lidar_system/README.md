@@ -47,9 +47,9 @@ influence_range = 200
 duration_seconds = 1
 
 [lidar.devices.foo]
-# LiDARデバイスの種類（random / rplidar）
+# LiDARデバイスの種類（random / rplidar / ydlidar）
 backend = "random"
-# LiDARの接続先（rplidarのみ）
+# LiDARの接続先（rplidar / ydlidar のみ）
 device = "/dev/ttyUSB0"
 # 取り付け位置（左右）・ロボット座標系（右が正） (mm)
 x = 0
@@ -87,3 +87,8 @@ max_degree = 360
   - 角度は時計回りに増加
 
 ![左側にケーブルを出したRPLiDAR A2M8](./docs/image/rplidar.avif)
+
+### YDLIDAR（TSA）
+
+- ボーレート 230400 bps（ToF・双方向シリアル通信）で接続します
+- 角度は時計回りに増加します（0〜360度）
