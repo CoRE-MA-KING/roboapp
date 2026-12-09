@@ -41,7 +41,7 @@ WORKDIR /workspace
 #   deleting them afterwards would not shrink the image (lower layers keep the
 #   files).
 RUN \
-    --mount=type=bind,from=jdxcode/mise:2026.10.24,source=/usr/local/bin/mise,target=/usr/local/bin/mise \
+    --mount=type=bind,from=jdxcode/mise:2026.12.3,source=/usr/local/bin/mise,target=/usr/local/bin/mise \
     --mount=type=bind,source=mise.toml,target=/workspace/mise.toml \
     --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
@@ -62,7 +62,7 @@ RUN \
 # per job by jdx/mise-action (which caches them); baking them in would add
 # ~1.5 GB to every image pull to save only a few seconds per job.
 RUN \
-    --mount=type=bind,from=jdxcode/mise:2026.10.24,source=/usr/local/bin/mise,target=/usr/local/bin/mise \
+    --mount=type=bind,from=jdxcode/mise:2026.12.3,source=/usr/local/bin/mise,target=/usr/local/bin/mise \
     --mount=type=bind,source=mise.toml,target=/workspace/mise.toml \
     --mount=type=bind,source=mise.lock,target=/workspace/mise.lock \
     mise trust && \
