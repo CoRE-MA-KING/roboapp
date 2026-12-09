@@ -8,6 +8,7 @@ config_roots = [
   "./uart_bridge/",
   "./ui_system/",
 ]
+lockfile = true
 
 [settings]
 experimental = true
