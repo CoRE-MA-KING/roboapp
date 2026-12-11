@@ -3,11 +3,16 @@ on:
   pull_request:
     paths:
       - "main_camera_system/**"
+      - "mise.toml"
+      - "mise.lock"
+      - "utils"
+      - ".github/actions/mise/**"
+      - ".github/actions/rust/**"
+      - ".github/actions/sccache/**"
       - ".github/workflows/main_camera_system_check.yaml"
 env:
   CARGO_TERM_COLOR: always
   WORKDIR: main_camera_system
-  SCCACHE_GHA_ENABLED: "true"
   RUSTC_WRAPPER: "sccache"
 jobs:
   MainCameraSystem_Check:
@@ -40,3 +45,7 @@ jobs:
       - name: Run Tests
         run: |
           cargo test --all-features -- --nocapture
+      - name: Show sccache stats
+        if: always()
+        run: |
+          sccache --show-stats

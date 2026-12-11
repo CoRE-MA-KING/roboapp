@@ -3,10 +3,14 @@ on:
   pull_request:
     paths:
       - "lidar_system/**"
+      - "mise.toml"
+      - "mise.lock"
+      - "utils"
+      - ".github/actions/mise/**"
+      - ".github/actions/sccache/**"
       - ".github/workflows/lidar_system_check.yaml"
 env:
   WORKDIR: lidar_system
-  SCCACHE_GHA_ENABLED: "true"
 jobs:
   LiDAR_System_Check:
     runs-on: ubuntu-latest
@@ -20,11 +24,12 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 1
-      - name: Run sccache-action
-        uses: mozilla-actions/sccache-action@v0.0.9
       - uses: $/.github/actions/mise
         with:
           workdir: ${{ env.WORKDIR }}
+      - uses: $/.github/actions/sccache
+        with:
+          key: lidar_system
       - name: Install Dependencies
         run: |
           mise //${{ env.WORKDIR }}:deps
@@ -37,3 +42,7 @@ jobs:
       - name: Test
         run: |
           mise //${{ env.WORKDIR }}:test
+      - name: Show sccache stats
+        if: always()
+        run: |
+          sccache --show-stats
