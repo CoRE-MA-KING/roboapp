@@ -4,6 +4,9 @@ on:
     paths:
       - "**/*.md"
       - ".rumdl.toml"
+      - "mise.toml"
+      - "mise.lock"
+      - ".github/actions/mise/**"
       - ".github/workflows/markdown.yaml"
 jobs:
   Markdown_Check:

@@ -3,11 +3,17 @@ on:
   pull_request:
     paths:
       - "ui_system/**"
+      - "mise.toml"
+      - "mise.lock"
+      - "utils"
+      - ".github/actions/mise/**"
+      - ".github/actions/rust/**"
+      - ".github/actions/sccache/**"
+      - ".github/actions/nodejs/**"
       - ".github/workflows/ui_system_check.yaml"
 env:
   CARGO_TERM_COLOR: always
   WORKDIR: ui_system
-  SCCACHE_GHA_ENABLED: "true"
   RUSTC_WRAPPER: "sccache"
 jobs:
   UI_System_Check_Rust:
@@ -40,6 +46,10 @@ jobs:
       - name: Run Tests
         run: |
           cargo test --all-features -- --nocapture
+      - name: Show sccache stats
+        if: always()
+        run: |
+          sccache --show-stats
   UI_System_Check_JS:
     runs-on: ubuntu-latest
     container:

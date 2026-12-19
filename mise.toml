@@ -1,4 +1,4 @@
-min_version = "2026.10.17"
+min_version = "2026.11.15"
 monorepo_root = true
 
 [monorepo]
@@ -8,6 +8,7 @@ config_roots = [
   "./uart_bridge/",
   "./ui_system/",
 ]
+lockfile = true
 
 [settings]
 experimental = true

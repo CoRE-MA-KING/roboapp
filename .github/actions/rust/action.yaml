@@ -7,8 +7,9 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: Run sccache-action
-      uses: mozilla-actions/sccache-action@v0.0.9
+    - uses: $/.github/actions/sccache
+      with:
+        key: rust-${{ inputs.workdir }}
     - name: Rust Cache
       uses: Swatinem/rust-cache@v2.9.3
       with:

@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - "uart_bridge/**"
+      - "mise.toml"
+      - "mise.lock"
+      - "utils"
+      - ".github/actions/mise/**"
+      - ".github/actions/python/**"
       - ".github/workflows/uart_bridge_check.yaml"
 env:
   WORKDIR: uart_bridge

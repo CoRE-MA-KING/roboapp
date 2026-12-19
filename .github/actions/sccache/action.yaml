@@ -1,0 +1,20 @@
+name: Setup sccache cache
+description: "Configure local sccache directory and cache it with actions/cache"
+inputs:
+  key:
+    description: "Cache key prefix (e.g. component name)"
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - name: Set SCCACHE_DIR
+      shell: bash
+      run: |
+        echo "SCCACHE_DIR=${{ runner.temp }}/sccache" >> "$GITHUB_ENV"
+    - name: Cache sccache
+      uses: actions/cache@v6.1.0
+      with:
+        path: ${{ runner.temp }}/sccache
+        key: sccache-${{ runner.os }}-${{ inputs.key }}-${{ github.sha }}
+        restore-keys: |
+          sccache-${{ runner.os }}-${{ inputs.key }}-
