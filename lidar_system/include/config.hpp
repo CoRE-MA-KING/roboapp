@@ -22,7 +22,7 @@ class LiDARDeviceConfig {
   LiDARDeviceConfig(toml::value toml_config) {
     if (toml_config.contains("backend")) {
       backend = toml::get<std::string>(toml_config.at("backend"));
-      if (backend != "rplidar" && backend != "random") {
+      if (backend != "rplidar" && backend != "ydlidar" && backend != "random") {
         throw std::runtime_error("Unsupported LiDAR backend: " + backend);
       }
     } else {
@@ -32,9 +32,9 @@ class LiDARDeviceConfig {
     if (toml_config.contains("device")) {
       device = toml::get<std::string>(toml_config.at("device"));
     } else {
-      if (backend == "rplidar") {
-        throw std::runtime_error(
-            "LiDAR device config with 'rplidar' backend must contain 'device'");
+      if (backend == "rplidar" || backend == "ydlidar") {
+        throw std::runtime_error("LiDAR device config with '" + backend +
+                                 "' backend must contain 'device'");
       }
     }
     if (toml_config.contains("max_distance")) {

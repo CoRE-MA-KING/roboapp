@@ -7,3 +7,6 @@
 [submodule "utils"]
 	path = utils
 	url = ../roboapp_utils
+[submodule "lidar_system/3rdparty/YDLidar-SDK"]
+	path = lidar_system/3rdparty/YDLidar-SDK
+	url = https://github.com/YDLIDAR/YDLidar-SDK

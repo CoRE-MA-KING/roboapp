@@ -1,6 +1,9 @@
 #ifndef ILIDAR_HPP
 #define ILIDAR_HPP
 
+#include <algorithm>
+#include <cmath>
+
 #include "lidar_types/lidar_data.hpp"
 
 class ILiDAR {
@@ -18,6 +21,24 @@ class ILiDAR {
   virtual ~ILiDAR() = default;
 
  protected:
+  bool isDegreeInRange(float degree) const {
+    if (min_degree <= max_degree) {
+      return min_degree <= degree && degree < max_degree;
+    }
+    return (min_degree <= degree) || (degree < max_degree);
+  }
+
+  void insertPoint(LiDARDataWrapper &data, float degree, float dist_mm) const {
+    if (isDegreeInRange(degree)) {
+      float dist = std::min(max_distance, dist_mm);
+      float rotated_degree = std::fmod(degree + rotation, 360.0f);
+      if (rotated_degree < 0.0f) {
+        rotated_degree += 360.0f;
+      }
+      data.insert(rotated_degree, dist);
+    }
+  }
+
   float max_distance;
   int32_t min_degree;
   int32_t max_degree;
